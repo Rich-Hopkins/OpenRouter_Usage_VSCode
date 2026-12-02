@@ -2,7 +2,7 @@
   "name": "openrouter-key-usage",
   "displayName": "OpenRouter Key Usage",
   "description": "Shows your OpenRouter API key spend and budget in the VS Code status bar.",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "publisher": "Rich-Hopkins",
   "license": "GPL-3.0-only",
   "repository": {

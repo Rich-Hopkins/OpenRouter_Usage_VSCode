@@ -405,7 +405,7 @@ reinstall.
 
 ### 15.3 Current version
 
-`1.0.0`. Nothing has been published, so the number is still free to change. Once a build is
+`1.0.2`. Version 1.0.0 was tagged but never released; 1.0.1 was built locally. Once a build is
 installed anywhere, treat the version as consumed and increment from there.
 
 ---
