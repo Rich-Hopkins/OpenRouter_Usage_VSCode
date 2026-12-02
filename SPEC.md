@@ -386,6 +386,9 @@ npm test             # vitest run
 npm run package      # production bundle + vsce package
 ```
 
+`npm run package` writes `OpenRouter_Usage_VSCode-<version>.vsix` to the project root, taking the
+version from `package.json`.
+
 A clean build is zero type errors and zero test failures.
 
 ---

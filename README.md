@@ -99,7 +99,7 @@ Build a VSIX you can install or publish:
 npm run package
 ```
 
-The VSIX lands in the project root as `openrouter-key-usage-<version>.vsix`.
+The VSIX lands in the project root as `OpenRouter_Usage_VSCode-<version>.vsix`.
 
 The source is split into `src/models` (the wire DTOs and the immutable snapshot), `src/services`
 (all the logic — no `vscode` import, fully unit tested), and `src/ui` plus `src/extension.ts` (the
