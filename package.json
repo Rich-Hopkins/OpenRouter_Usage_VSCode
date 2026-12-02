@@ -1,0 +1,182 @@
+{
+  "name": "openrouter-key-usage",
+  "displayName": "OpenRouter Key Usage",
+  "description": "Shows your OpenRouter API key spend and budget in the VS Code status bar.",
+  "version": "1.0.0",
+  "publisher": "Rich-Hopkins",
+  "license": "GPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rich-Hopkins/openrouter-key-usage-vscode.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "openrouter",
+    "usage",
+    "spend",
+    "budget",
+    "status bar"
+  ],
+  "icon": "resources/icon.png",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "openrouterUsage.showPanel",
+        "title": "Show Usage Panel",
+        "category": "OpenRouter Key Usage"
+      },
+      {
+        "command": "openrouterUsage.refresh",
+        "title": "Refresh",
+        "category": "OpenRouter Key Usage"
+      },
+      {
+        "command": "openrouterUsage.copySummary",
+        "title": "Copy Summary",
+        "category": "OpenRouter Key Usage"
+      },
+      {
+        "command": "openrouterUsage.setApiKey",
+        "title": "Set API Key",
+        "category": "OpenRouter Key Usage"
+      },
+      {
+        "command": "openrouterUsage.clearApiKey",
+        "title": "Clear Stored API Key",
+        "category": "OpenRouter Key Usage"
+      },
+      {
+        "command": "openrouterUsage.openSettings",
+        "title": "Open Settings",
+        "category": "OpenRouter Key Usage"
+      },
+      {
+        "command": "openrouterUsage.openDashboard",
+        "title": "Open OpenRouter Dashboard",
+        "category": "OpenRouter Key Usage"
+      }
+    ],
+    "configuration": {
+      "title": "OpenRouter Key Usage",
+      "properties": {
+        "openrouterUsage.showInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "order": 1,
+          "markdownDescription": "Show the readout in the status bar. Turning this off also stops background polling."
+        },
+        "openrouterUsage.metric": {
+          "type": "string",
+          "default": "remaining",
+          "order": 2,
+          "enum": [
+            "today",
+            "week",
+            "month",
+            "remaining",
+            "limit",
+            "percent",
+            "spent-remaining"
+          ],
+          "enumDescriptions": [
+            "Today's spend",
+            "This week's spend",
+            "This month's spend",
+            "Remaining budget",
+            "The budget limit itself",
+            "Percent of budget used",
+            "Spent and remaining side by side"
+          ],
+          "markdownDescription": "Which value the status bar shows. Ignored while `#openrouterUsage.showSpentOfLimit#` is on."
+        },
+        "openrouterUsage.showSpentOfLimit": {
+          "type": "boolean",
+          "default": false,
+          "order": 3,
+          "markdownDescription": "Override the metric with a single `$spent / $limit` figure. An uncapped key ignores this."
+        },
+        "openrouterUsage.decimalPlaces": {
+          "type": "number",
+          "default": 4,
+          "minimum": 2,
+          "maximum": 4,
+          "order": 4,
+          "markdownDescription": "Decimal places for money values, 2 to 4."
+        },
+        "openrouterUsage.warnPercent": {
+          "type": "number",
+          "default": 80,
+          "minimum": 50,
+          "maximum": 99,
+          "order": 5,
+          "markdownDescription": "Percentage of budget at which the readout turns amber. Fires once per crossing."
+        },
+        "openrouterUsage.showFreeModelCounter": {
+          "type": "boolean",
+          "default": true,
+          "order": 6,
+          "markdownDescription": "Show the free-model request counter in the panel."
+        },
+        "openrouterUsage.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 300,
+          "minimum": 300,
+          "maximum": 3600,
+          "order": 7,
+          "markdownDescription": "How often to poll, in seconds. A refresh never happens more often than every 5 minutes."
+        },
+        "openrouterUsage.pauseWhenInactive": {
+          "type": "boolean",
+          "default": true,
+          "order": 8,
+          "markdownDescription": "Stop polling while the VS Code window is in the background."
+        },
+        "openrouterUsage.useEnvironmentVariable": {
+          "type": "boolean",
+          "default": true,
+          "order": 9,
+          "markdownDescription": "Fall back to the `OPENROUTER_API_KEY` environment variable when no key is stored."
+        },
+        "openrouterUsage.presentation": {
+          "type": "string",
+          "default": "popup",
+          "order": 10,
+          "enum": [
+            "popup",
+            "panel"
+          ],
+          "enumDescriptions": [
+            "A quick pick that floats over the editor and closes on Escape",
+            "A full webview panel in its own editor tab"
+          ],
+          "markdownDescription": "How clicking the status bar item shows the details."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production && vsce package",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

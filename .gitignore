@@ -1,0 +1,28 @@
+# Build outputs
+dist/
+out/
+*.vsix
+*.tsbuildinfo
+
+# Dependencies
+node_modules/
+
+# Test results
+coverage/
+.vscode-test/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Secrets — this project handles an API key, so keep stray credential files out
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor junk
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/

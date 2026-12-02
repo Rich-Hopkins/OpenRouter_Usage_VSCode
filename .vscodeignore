@@ -1,0 +1,19 @@
+# Development-only sources and tooling
+.vscode/**
+.vscode-test/**
+src/**
+test/**
+out/**
+node_modules/**
+coverage/**
+esbuild.js
+tsconfig.json
+vitest.config.ts
+package-lock.json
+
+# Never ship build or VCS artifacts
+**/*.map
+**/*.ts
+**/*.vsix
+.git/**
+.gitignore
