@@ -7,7 +7,7 @@
   "license": "GPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Rich-Hopkins/openrouter-key-usage-vscode.git"
+    "url": "https://github.com/Rich-Hopkins/OpenRouter_Usage_VSCode.git"
   },
   "engines": {
     "vscode": "^1.90.0"
