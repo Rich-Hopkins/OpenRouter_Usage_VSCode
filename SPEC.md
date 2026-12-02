@@ -384,6 +384,7 @@ npm run compile      # bundle with esbuild
 npm run check-types  # tsc --noEmit
 npm test             # vitest run
 npm run package      # production bundle + vsce package
+npm run release      # build, tag, and publish a GitHub release
 ```
 
 `npm run package` writes `OpenRouter_Usage_VSCode-<version>.vsix` to the project root, taking the
@@ -408,8 +409,20 @@ reinstall.
 
 ### 15.3 Current version
 
-`1.0.2`. Version 1.0.0 was tagged but never released; 1.0.1 was built locally. Once a build is
+`1.0.3`. Version 1.0.0 was tagged but never released; 1.0.1 was built locally. Once a build is
 installed anywhere, treat the version as consumed and increment from there.
+
+### 15.4 Cutting a release
+
+```
+npm version patch          # bump package.json and package-lock.json
+npm run release:dry-run    # build the VSIX and report what would happen
+npm run release            # build, tag v<version>, push, publish the GitHub release
+```
+
+`npm run release` refuses to run unless the tree is clean, `HEAD` is on `master`, and neither the
+tag nor the GitHub release already exists. It attaches `OpenRouter_Usage_VSCode-<version>.vsix` to
+the release. Requires the `gh` CLI, authenticated.
 
 ---
 
