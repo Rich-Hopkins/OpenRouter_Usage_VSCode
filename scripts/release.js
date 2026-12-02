@@ -19,16 +19,17 @@ const dryRun = process.argv.includes('--dry-run');
 const tag = `v${version}`;
 const vsix = `OpenRouter_Usage_VSCode-${version}.vsix`;
 
-// npm is a .cmd shim on Windows, so it needs the extension to be spawnable.
+// npm is a .cmd shim on Windows, so it needs a shell to be spawnable.
 const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+const npmShell = process.platform === 'win32';
 
 function fail(message) {
   console.error(`\nrelease: ${message}`);
   process.exit(1);
 }
 
-function run(command, args) {
-  const result = spawnSync(command, args, { cwd: root, stdio: 'inherit' });
+function run(command, args, shell = false) {
+  const result = spawnSync(command, args, { cwd: root, stdio: 'inherit', shell });
   if (result.error) {
     fail(`could not run ${command}: ${result.error.message}`);
   }
@@ -73,7 +74,7 @@ function main() {
   console.log(`release: preparing ${tag}${dryRun ? ' (dry run)' : ''}`);
   preflight();
 
-  run(npm, ['run', 'package']);
+  run(npm, ['run', 'package'], npmShell);
 
   if (!fs.existsSync(path.join(root, vsix))) {
     fail(`expected ${vsix} to be built, but it is missing`);
