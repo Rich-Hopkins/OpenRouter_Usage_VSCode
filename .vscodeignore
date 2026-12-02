@@ -7,6 +7,7 @@ out/**
 node_modules/**
 coverage/**
 esbuild.js
+scripts/**
 tsconfig.json
 vitest.config.ts
 package-lock.json

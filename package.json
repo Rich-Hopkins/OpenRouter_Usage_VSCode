@@ -166,7 +166,7 @@
   "scripts": {
     "compile": "node esbuild.js",
     "watch": "node esbuild.js --watch",
-    "package": "node esbuild.js --production && vsce package",
+    "package": "node esbuild.js --production && node scripts/package.js",
     "check-types": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
