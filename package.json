@@ -2,7 +2,7 @@
   "name": "openrouter-key-usage",
   "displayName": "OpenRouter Key Usage",
   "description": "Shows your OpenRouter API key spend and budget in the VS Code status bar.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publisher": "Rich-Hopkins",
   "license": "GPL-3.0-only",
   "repository": {
@@ -167,6 +167,8 @@
     "compile": "node esbuild.js",
     "watch": "node esbuild.js --watch",
     "package": "node esbuild.js --production && node scripts/package.js",
+    "release": "node scripts/release.js",
+    "release:dry-run": "node scripts/release.js --dry-run",
     "check-types": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"

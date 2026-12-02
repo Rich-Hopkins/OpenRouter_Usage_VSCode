@@ -101,6 +101,16 @@ npm run package
 
 The VSIX lands in the project root as `OpenRouter_Usage_VSCode-<version>.vsix`.
 
+To publish a release, bump the version and run the release script:
+
+```
+npm version patch
+npm run release:dry-run   # build and report, changes nothing
+npm run release           # build, tag, push, and publish the GitHub release
+```
+
+`npm run release` requires a clean tree on `master` and an authenticated `gh` CLI.
+
 The source is split into `src/models` (the wire DTOs and the immutable snapshot), `src/services`
 (all the logic — no `vscode` import, fully unit tested), and `src/ui` plus `src/extension.ts` (the
 VS Code host: the status bar item, the webview panel, and the commands).
